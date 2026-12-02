@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none'">
+  <title>Otter</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="renderer.js" defer></script>
+</head>
+<body>
+  <header class="topbar"><span class="brand">otter<span class="brand-mark">.</span></span><span class="caption">WEB ARCHIVE TOOL</span></header>
+  <main>
+    <div class="intro">
+      <p class="eyebrow">KEEP A COPY OF THE WEB</p>
+      <h1>Capture a moment.<br>Revisit it later.</h1>
+      <p>Save a web page as a portable WACZ archive, or explore an archive you already have.</p>
+    </div>
+    <section class="capture" aria-labelledby="capture-heading">
+      <div class="section-title"><span class="number">01</span><div><h2 id="capture-heading">Capture the web</h2><p>Save one page or crawl linked pages.</p></div></div>
+      <form id="capture-form">
+        <label for="url">Page URL</label>
+        <div class="form-row"><input id="url" type="url" required placeholder="https://example.com" autocomplete="url"><button id="capture-button" type="submit">Capture page</button></div>
+        <p class="hint">Requires Docker Desktop. Captures may take a few minutes.</p>
+        <label for="capture-mode">Capture mode</label>
+        <select id="capture-mode">
+          <option value="page">Single page</option>
+          <option value="crawl">Crawl linked pages</option>
+        </select>
+        <fieldset id="crawl-options" hidden disabled>
+          <legend>Crawl settings</legend>
+          <label for="crawl-scope">Link scope</label>
+          <select id="crawl-scope">
+            <option value="origin">Same origin (scheme, host, and port)</option>
+            <option value="host">Same host (Browsertrix normalization)</option>
+          </select>
+          <p class="hint">Seed redirects may leave this scope. Page resources may load from other sites. Browsertrix respects robots.txt.</p>
+          <label for="crawl-pages">Maximum pages</label>
+          <input id="crawl-pages" type="number" min="1" max="100000" step="1" value="50" required>
+          <label for="crawl-depth">Maximum link depth</label>
+          <input id="crawl-depth" type="number" min="0" max="100" step="1" value="5" required>
+          <label for="crawl-minutes">Time limit (minutes)</label>
+          <input id="crawl-minutes" type="number" min="1" max="1440" step="1" value="30" required>
+          <label for="crawl-megabytes">Approximate WARC size limit (MiB)</label>
+          <input id="crawl-megabytes" type="number" min="1" max="1000000" step="1" value="10" required>
+        </fieldset>
+        <fieldset id="archive-name-options" hidden disabled>
+          <legend>Save archive</legend>
+          <p id="archive-folder" class="hint"></p>
+          <label for="archive-name">Archive filename (required)</label>
+          <input id="archive-name" type="text" value="archive.wacz" required aria-describedby="archive-name-hint archive-name-error">
+          <p id="archive-name-hint" class="hint">Use a new filename ending in .wacz. Existing files are not overwritten.</p>
+          <p id="archive-name-error" role="status" aria-live="polite"></p>
+          <div class="form-row">
+            <button id="save-archive" type="submit">Save archive</button>
+            <button id="cancel-archive" class="secondary" type="button">Cancel</button>
+          </div>
+        </fieldset>
+      </form>
+      <section id="crawl-report" aria-label="Last crawl report" aria-live="polite" hidden></section>
+    </section>
+    <section class="open" aria-labelledby="open-heading">
+      <div class="section-title"><span class="number">02</span><div><h2 id="open-heading">Open an archive</h2><p>Browse a local WACZ file in an isolated viewer.</p></div></div>
+      <button id="open-button" class="secondary" type="button">Choose a WACZ file</button>
+    </section>
+    <div id="toast-region" class="toast-region" aria-live="polite" aria-relevant="additions"></div>
+    <details><summary>Capture and replay limitations</summary><p>Captures can be incomplete. Sign-in, interactive sessions, content loaded after capture, some media, live services, and browser state may not be preserved. Replay blocks live network requests; missing resources and interactive features may not work. Archives can contain sensitive data. See the README for details.</p></details>
+  </main>
+  <footer>OTTER <span> / </span> WEB ARCHIVES, MADE PORTABLE</footer>
+</body>
+</html>
